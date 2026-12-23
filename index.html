@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilateral Wave Synthesizer — Irrational & p-adic Audio Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind, precompiled: only the classes this page uses. For a new class, add it to the custom CSS below. -->
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.relative{position:relative}.mx-0\.5{margin-left:.125rem;margin-right:.125rem}.mx-auto{margin-left:auto;margin-right:auto}.mt-0\.5{margin-top:.125rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-64{height:16rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-24{width:6rem}.w-4{width:1rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-slate-950\/70{background-color:rgba(2,6,23,.7)}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-violet-400{--tw-bg-opacity:1;background-color:rgb(167 139 250/var(--tw-bg-opacity,1))}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,monospace}.font-sans{font-family:Inter,system-ui,sans-serif}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-violet-200{--tw-text-opacity:1;color:rgb(221 214 254/var(--tw-text-opacity,1))}.text-violet-300{--tw-text-opacity:1;color:rgb(196 181 253/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-amber-400{accent-color:#fbbf24}.accent-sky-400{accent-color:#38bdf8}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-sky-400:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:h-80{height:20rem}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:gap-5{gap:1.25rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-6{gap:1.5rem}}</style>
+  <style>
+    input[type="range"].synth-slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+      border-radius: 999px; background: #1e293b; --glow: 56, 189, 248;
+    }
+    input[type="range"].amber { --glow: 251, 191, 36; }
+    input[type="range"].violet { --glow: 167, 139, 250; }
+    input[type="range"].synth-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: #e2e8f0; border: 2px solid #0f172a; box-shadow: 0 0 10px rgba(var(--glow), 0.5); cursor: pointer;
+    }
+    input[type="range"].synth-slider::-moz-range-thumb {
+      width: 15px; height: 15px; border-radius: 50%;
+      background: #e2e8f0; border: 2px solid #0f172a; box-shadow: 0 0 10px rgba(var(--glow), 0.5); cursor: pointer;
+    }
+    input[type="range"].synth-slider:hover::-webkit-slider-thumb { background: rgb(var(--glow)); }
+    :focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+
+    /* Choice buttons: one rule for each state, driven by aria-pressed */
+    .choice {
+      border-radius: 0.75rem; border: 1px solid #334155; background: #1e293b; color: #cbd5e1;
+      cursor: pointer; transition: background-color .15s, border-color .15s; --c: 56, 189, 248;
+    }
+    .choice:hover { background: #334155; }
+    .choice.amber { --c: 251, 191, 36; }
+    .choice.violet { --c: 167, 139, 250; }
+    .choice[aria-pressed="true"] { background: rgba(var(--c), .2); border-color: rgba(var(--c), .6); color: #fff; }
+
+    #keyboardRow { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px; }
+    .key-btn { user-select: none; -webkit-user-select: none; touch-action: none; min-width: 0; }
+    .key-btn.down { background: rgba(56, 189, 248, .35); border-color: #38bdf8; }
+    @media (max-width: 639px) { #keyboardRow { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    .unused { opacity: .45; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
+
+    <!-- Header and transport -->
+    <header class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Bilateral Wave Synthesizer</h1>
+          <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-700">ℝ × ℚₚ Audio Engine</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">Smooth irrational partials on one side, a p-adic counter on the other, and nine ways to glue them.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="audioToggleBtn" class="px-4 py-2.5 rounded-xl font-semibold text-sm cursor-pointer bg-sky-500 hover:bg-sky-400 text-slate-950">Start audio</button>
+        <button id="holdToggleBtn" class="choice px-3.5 py-2.5 font-medium text-sm" aria-pressed="true">Hold: on</button>
+        <label class="flex items-center gap-2 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2.5">
+          <span class="text-xs font-mono text-slate-400">VOL</span>
+          <input id="volSlider" type="range" min="0" max="1" step="0.01" class="synth-slider w-24" aria-label="Master volume" />
+        </label>
+      </div>
+    </header>
+
+    <div id="statusBanner" role="status" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-200"></div>
+
+    <!-- Presets and radix tape -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-2.5">
+        <h2 class="text-sm font-semibold text-slate-300">Patches</h2>
+        <div id="presetRow" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+      <div class="lg:col-span-4 bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2">
+        <div class="flex items-center justify-between text-xs">
+          <h2 class="text-sm font-semibold text-slate-300">Clock position in base p</h2>
+          <span id="baseBadge" class="font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-lg"></span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 font-mono text-lg text-center tracking-wider" aria-hidden="true">
+          <span class="text-slate-500">…</span><span id="padicDigits" class="text-amber-400 font-semibold"></span><span class="text-white font-bold mx-0.5">.</span><span id="realDigits" class="text-sky-400 font-semibold"></span><span class="text-slate-500">…</span>
+        </div>
+        <p class="text-xs text-slate-400">Left of the point is the register n in ℤₚ. Right of it is the position within the current tick, in ℝ. When the right side overflows, it carries left.</p>
+      </div>
+    </section>
+
+    <!-- Visualizer -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p id="viewCaption" class="text-xs text-slate-400"></p>
+        <div id="viewRow" class="inline-flex flex-wrap gap-1.5 text-xs font-medium"></div>
+      </div>
+      <div id="canvasWrapper" class="relative w-full h-64 sm:h-80 rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+        <canvas id="visualizerCanvas" class="block w-full h-full" role="img" aria-label="Live view of the synthesized waves"></canvas>
+      </div>
+    </section>
+
+    <!-- Gluing -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
+      <div class="lg:col-span-7 flex flex-col gap-2.5">
+        <h2 class="text-sm font-bold text-violet-300">Gluing Ψ = Φ(ψ∞, ψₚ)</h2>
+        <div id="opRow" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <div>
+          <p id="opFormula" class="font-mono text-sm text-violet-200"></p>
+          <p id="opText" class="text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+        </div>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Coupling strength (γ)</span><span id="gammaVal" class="font-mono text-violet-300"></span></span>
+          <input id="gammaSlider" type="range" min="0" max="1.5" step="0.01" class="synth-slider violet" />
+        </label>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2.5">
+          <div class="flex justify-between text-xs"><span class="text-slate-300">Seam defect, (x, n) → (x+1, n+1)</span><span id="seamVal" class="font-mono text-violet-300"></span></div>
+          <div class="h-1.5 rounded-full bg-slate-800 mt-2 overflow-hidden"><div id="seamBar" class="h-full bg-violet-400"></div></div>
+          <p id="seamText" class="text-xs text-slate-400 mt-2"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tails and tone -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-4">
+        <div>
+          <h2 class="text-sm font-bold text-sky-300">Right tail · ℝ irrational</h2>
+          <p class="text-xs text-slate-400 font-mono mt-0.5">ψ∞(t) = Σ wₖ sin(2π f₀ αᵏ t)</p>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class="text-xs text-slate-300">Irrational ratio (α)</span>
+          <div id="alphaRow" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Fundamental f₀</span><span id="freqVal" class="font-mono text-sky-300"></span></span>
+          <input id="freqSlider" type="range" min="55" max="587.33" step="0.01" class="synth-slider" />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Depth N (partials and p-adic digits)</span><span id="depthVal" class="font-mono text-sky-300"></span></span>
+          <input id="depthSlider" type="range" min="1" max="6" step="1" class="synth-slider" />
+        </label>
+        <label class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+          <span class="flex flex-col"><span class="text-xs font-medium text-slate-200">Octave-fold high partials</span><span class="text-xs text-slate-400">Keeps αᵏ within 3 octaves of f₀</span></span>
+          <input id="foldToggle" type="checkbox" class="w-4 h-4 accent-sky-400 cursor-pointer" />
+        </label>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-4">
+        <div>
+          <h2 class="text-sm font-bold text-amber-300">Left tail · ℤₚ ultrametric</h2>
+          <p id="leftFormula" class="text-xs text-slate-400 font-mono mt-0.5"></p>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class="text-xs text-slate-300">Prime (p)</span>
+          <div id="primeRow" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+        <div id="leftBlock" class="flex flex-col gap-1.5">
+          <span id="leftLabel" class="text-xs text-slate-300"></span>
+          <div id="leftRow" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Clock rate (r)</span><span id="clockVal" class="font-mono text-amber-300"></span></span>
+          <input id="clockSlider" type="range" min="0" max="1" step="0.002" class="synth-slider amber" />
+        </label>
+        <label class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+          <span class="flex flex-col"><span class="text-xs font-medium text-slate-200">Lock clock to pitch</span><span class="text-xs text-slate-400">r = f₀·pʲ, so the clock follows the keyboard</span></span>
+          <input id="lockToggle" type="checkbox" class="w-4 h-4 accent-amber-400 cursor-pointer" />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Plateau slew (share of a tick)</span><span id="slewVal" class="font-mono text-amber-300"></span></span>
+          <input id="slewSlider" type="range" min="0" max="1" step="0.01" class="synth-slider amber" />
+        </label>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col gap-4">
+        <div>
+          <h2 class="text-sm font-bold text-slate-100">Shape and space</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Attack and release matter most with Hold off</p>
+        </div>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Attack</span><span id="attackVal" class="font-mono text-violet-300"></span></span>
+          <input id="attackSlider" type="range" min="0" max="1" step="0.005" class="synth-slider violet" />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Release</span><span id="releaseVal" class="font-mono text-violet-300"></span></span>
+          <input id="releaseSlider" type="range" min="0" max="1" step="0.005" class="synth-slider violet" />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Lowpass</span><span id="filterVal" class="font-mono text-violet-300"></span></span>
+          <input id="filterSlider" type="range" min="0" max="1" step="0.002" class="synth-slider violet" />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="flex justify-between text-xs"><span class="text-slate-300">Echo</span><span id="spaceVal" class="font-mono text-violet-300"></span></span>
+          <input id="spaceSlider" type="range" min="0" max="0.8" step="0.01" class="synth-slider violet" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Keyboard -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <h2 class="text-sm font-semibold text-slate-300">Keyboard</h2>
+        <span class="text-slate-400">Tap, or use computer keys A to K. Turn Hold off for separate notes.</span>
+      </div>
+      <div id="keyboardRow"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // A. PURE MATH: shared by the audio thread, the visuals and the seam test
+    // =========================================================================
+    function bwMath() {
+      const TAU = Math.PI * 2;
+      const mod = (n, m) => ((n % m) + m) % m;
+      const ipow = (p, k) => { let r = 1; while (k-- > 0) r *= p; return r; };
+
+      // v_p(n) on Z/p^N. n = 0 has infinite valuation, capped at N.
+      function valuation(n, p, N) {
+        let r = mod(n, ipow(p, N));
+        if (r === 0) return N;
+        let v = 0;
+        while (r % p === 0) { r /= p; v++; }
+        return v;
+      }
+
+      // Monna map Z_p -> [0,1]: reflect the digits across the radix point.
+      function monna(n, p, N) {
+        let r = mod(n, ipow(p, N)), s = 0, w = 1 / p;
+        for (let i = 0; i < N; i++) { s += (r % p) * w; r = Math.floor(r / p); w /= p; }
+        return s;
+      }
+
+      // Left-tail functions on Z/p^N, all with values in [-1, 1].
+      function leftFn(kind, n, p, N) {
+        const r = mod(n, ipow(p, N));
+        if (kind === 'norm') {                       // 1 - 2|n|_p
+          return r === 0 ? 1 : 1 - 2 * Math.pow(p, -valuation(r, p, N));
+        }
+        if (kind === 'digit') {                      // digit-sum phase (Thue-Morse at p = 2)
+          let s = 0, q = r;
+          for (let i = 0; i < N; i++) { s += q % p; q = Math.floor(q / p); }
+          return Math.cos(TAU * s / p);
+        }
+        let sum = 0, norm = 0, pk = 1;
+        for (let k = 0; k < N; k++) {
+          const w = 1 / (k + 1);
+          norm += w;
+          if (kind === 'wave') {                     // Kozyrev wavelets: supported on the ball p^k Z_p
+            if (r % pk === 0) sum += w * Math.cos(TAU * ((r / pk) % p) / p);
+            pk *= p;
+          } else {                                   // additive characters chi_p(n / p^(k+1))
+            pk *= p;
+            sum += w * Math.cos(TAU * (r % pk) / pk);
+          }
+        }
+        return sum / norm;
+      }
+
+      function foldTo(x, lim) { while (x >= lim) x *= 0.5; return x; }
+      const ratio = (alpha, k, fold) => {
+        const x = Math.pow(alpha, k);
+        return fold ? foldTo(x, 8) : x;
+      };
+      // Nearest element of Z[1/p] with denominator p^k: q_k = a / p^k
+      function qk(alpha, k, fold, p) {
+        const den = ipow(p, k), a = Math.round(ratio(alpha, k, fold) * den);
+        return { a, den, q: a / den };
+      }
+      // Fractional part {q n}_p, exact in integers
+      const fracQ = (q, n) => mod(q.a * mod(n, q.den), q.den) / q.den;
+      // Product formula: |n|_p shrinks by p^v, so the real place dilates by p^v
+      const dilation = (v, p, fold) => fold ? foldTo(ipow(p, v), 4) : ipow(p, v);
+      const weight = (p, k) => Math.pow(p, -0.35 * k);
+
+      // Each gluing as a plain function of (x, n), used only by the seam test.
+      // P = { alpha, p, N, fold, gamma, left, cyc }
+      function staticPsi(op, x, n, P) {
+        const { alpha, p, N, fold, gamma, left } = P;
+        const g = Math.min(1, gamma);
+        let W = 0;
+        for (let k = 0; k < N; k++) W += weight(p, k);
+        const sum = (f) => { let s = 0; for (let k = 0; k < N; k++) s += weight(p, k) * f(k); return s / W; };
+        const arch = (kick) => sum((k) => Math.sin(TAU * ratio(alpha, k, fold) * x + kick * (k + 1) * 0.45));
+        const f = leftFn(left, n, p, N);
+        if (op === 'superpos') return 0.72 * arch(0) + 0.45 * gamma * f;
+        if (op === 'am') return arch(0) * (1 + gamma * f);
+        if (op === 'pm') return arch(f * gamma * 2.8);
+        if (op === 'pairing') return sum((k) => Math.sin(TAU * ratio(alpha, k, fold) * x) *
+          (1 - g + g * 1.3 * Math.cos(TAU * mod(n, ipow(p, k + 1)) / ipow(p, k + 1))));
+        if (op === 'mirror') {
+          const m = monna(n, p, N);
+          return sum((k) => Math.sin(TAU * ratio(alpha, k + gamma * m, fold) * x));
+        }
+        if (op === 'product') {
+          const v = valuation(n, p, N), s = dilation(v, p, fold);
+          return (1 - g) * arch(0) + g * Math.pow(p, -v / 2) * sum((k) => Math.sin(TAU * ratio(alpha, k, fold) * s * x));
+        }
+        if (op === 'solenoid') return (1 - g) * arch(0) + g * sum((k) => {
+          const q = qk(alpha, k, fold, p);
+          return Math.sin(TAU * (q.q * x - fracQ(q, n)));
+        });
+        if (op === 'periodize') {                    // here x is measured in clock ticks
+          let s = 0;
+          for (let j = 0; j < 4; j++) {
+            const m = Math.floor(x) - j, u = x - m;
+            const win = (1 - u / 4) * (1 - u / 4);
+            s += leftFn(left, n - m, p, N) * win *
+              sum((k) => Math.exp(-u * (1.1 + 0.35 * k)) * Math.sin(TAU * ratio(alpha, k, fold) * P.cyc * u));
+          }
+          return (1 - g) * arch(0) + g * 1.4 * s;
+        }
+        return NaN;
+      }
+
+      // RMS of psi(x+1, n+1) - psi(x, n), relative to unrelated samples (1 = unglued, 0 = glued)
+      function seamDefect(op, P) {
+        if (op === 'carry') return null;             // depends on history, not a function of (x, n)
+        let seed = 7, d = 0, a = 0, b = 0;
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const M = 300, top = ipow(P.p, P.N);
+        for (let i = 0; i < M; i++) {
+          const x = rnd() * 40, n = Math.floor(rnd() * top);
+          const y0 = staticPsi(op, x, n, P), y1 = staticPsi(op, x + 1, n + 1, P);
+          d += (y1 - y0) * (y1 - y0); a += y0 * y0; b += y0;
+        }
+        const variance = a / M - (b / M) * (b / M);
+        return variance < 1e-12 ? 0 : Math.sqrt(d / M / (2 * variance));
+      }
+
+      return { TAU, mod, ipow, valuation, monna, leftFn, ratio, qk, fracQ, dilation, weight, staticPsi, seamDefect };
+    }
+
+    // =========================================================================
+    // B. DSP CORE: identical code in the AudioWorklet, the fallback and the preview
+    // =========================================================================
+    function bwCore(sr, M) {
+      const { TAU } = M;
+      const MAXN = 6, SCOPE = 512;
+      const zeros = () => new Float64Array(MAXN);
+      // Output trims so that switching gluings does not jump in loudness
+      const TRIM = { superpos: 1, am: 0.8, pm: 0.95, carry: 0.8, solenoid: 0.95, periodize: 2.3, pairing: 1.1, product: 0.95, mirror: 0.95 };
+
+      let T = null;                                   // latest parameters from the UI
+      const D = { operation: '', leftKind: '', primeP: 3, depthN: 5, foldPartials: true };  // committed at silence
+      const dry = zeros(), wet = zeros();             // phase accumulators
+      const fDry = zeros(), fWet = zeros(), fDryT = zeros(), fWetT = zeros();
+      const w = zeros(), wT = zeros(), wWet = zeros(), wWetT = zeros();
+      const C = zeros(), S = zeros(), Ct = zeros(), St = zeros();   // smoothed chi_p(q_k n), or level characters
+      let qs = [];
+      let clockPhase = 0, n = 0, fp = 0, sm = 0, amp = 1, ampT = 1, kick = 0, kickSm = 0, armed = true;
+      let g = 0.75, env = 0, duck = 0, duckT = 1, f0 = 0, carries = 0;
+      let dcxL = 0, dcyL = 0, dcxR = 0, dcyR = 0, activity = 0;
+      const grains = [];
+      for (let i = 0; i < 4; i++) grains.push({ age: 9, u: 9, w: 0, ph: zeros(), a: zeros() });
+      let gi = 0;
+      const sA = new Float32Array(SCOPE), sP = new Float32Array(SCOPE), sB = new Float32Array(SCOPE);
+      let si = 0, dec = 0;
+
+      const tc = (sec) => 1 - Math.exp(-1 / (Math.max(1e-5, sec) * sr));   // one-pole coefficient
+
+      // In superposition the left tail has to be audible by itself. Below ~55 Hz it is
+      // transposed by p^j, which is a dilation of Q_p and so keeps its shape.
+      function clockRate() {
+        let r = T.clockRate;
+        if (D.operation === 'superpos') while (r / D.primeP < 55) r *= D.primeP;
+        return Math.min(r, sr * 0.2);
+      }
+
+      function commit() {
+        for (const key in D) D[key] = T[key];
+        qs = [];
+        for (let k = 0; k < MAXN; k++) qs.push(M.qk(T.alpha, k, D.foldPartials, D.primeP));
+        for (const gr of grains) { gr.u = 9; gr.w = 0; }
+        kick = 0; armed = true;
+        refresh();
+        sm = fp; amp = ampT; C.set(Ct); S.set(St);
+      }
+
+      function retune() {
+        const { primeP: p, depthN: N, foldPartials: fold, operation: op } = D;
+        const v = op === 'product' ? M.valuation(n, p, N) : 0;
+        const s = op === 'product' ? M.dilation(v, p, fold) : 1;
+        ampT = Math.pow(p, -v / 2);
+        const m = op === 'mirror' ? M.monna(n, p, N) * T.gamma : 0;
+        for (let k = 0; k < MAXN; k++) {
+          const on = k < N, base = M.ratio(T.alpha, k, fold);
+          const fd = f0 * (op === 'mirror' ? M.ratio(T.alpha, k + m, fold) : base);
+          const fw = f0 * (op === 'solenoid' ? qs[k].q : base * s);
+          // Partials beyond Nyquist are muted instead of being clamped onto one pitch
+          wT[k] = on && fd < sr * 0.45 ? M.weight(p, k) : 0;
+          wWetT[k] = on && fw < sr * 0.45 ? M.weight(p, k) : 0;
+          if (wT[k] > 0) fDryT[k] = fd;
+          if (wWetT[k] > 0) fWetT[k] = fw;
+        }
+      }
+
+      // Everything that depends on the p-adic register n
+      function refresh() {
+        const { primeP: p, depthN: N, operation: op, leftKind } = D;
+        fp = M.leftFn(leftKind, op === 'periodize' ? -n : n, p, N);
+        if (op === 'solenoid' || op === 'pairing') {
+          let pk = 1;
+          for (let k = 0; k < MAXN; k++) {
+            pk *= p;
+            const a = TAU * (op === 'solenoid' ? M.fracQ(qs[k], n) : M.mod(n, pk) / pk);
+            Ct[k] = Math.cos(a); St[k] = Math.sin(a);
+          }
+        }
+        retune();
+      }
+
+      function tick() {
+        n++;
+        refresh();
+        if (D.operation === 'periodize') {            // a new real grain, weighted by the p-adic place
+          const gr = grains[gi]; gi = (gi + 1) % 4;
+          gr.age = 0; gr.u = 0; gr.w = fp; gr.ph.fill(0); gr.a.fill(1);
+        }
+      }
+
+      function set(params) {
+        const alphaMoved = T && T.alpha !== params.alpha;
+        T = Object.assign({}, params);
+        if (!D.operation) { f0 = T.baseFreq; g = T.gamma; commit(); fDry.set(fDryT); fWet.set(fWetT); }
+        if (alphaMoved) for (let k = 0; k < MAXN; k++) qs[k] = M.qk(T.alpha, k, D.foldPartials, D.primeP);
+      }
+
+      function process(outL, outR) {
+        const len = outL.length;
+        activity = 0;
+        if (!T) { outL.fill(0); outR.fill(0); return; }
+
+        const cGate = T.running && (T.hold || T.gate);
+        const cEnv = tc(cGate ? T.attack / 3 : T.running ? T.release / 3 : 0.03);
+        const cG = tc(0.012), cF = tc(0.006), dDuck = 1 / (0.007 * sr);
+        const kickDecay = Math.exp(-1 / (0.005 * sr)), dcR = 1 - TAU * 12 / sr, cKick = tc(0.00025);
+        let pending = false;
+        for (const key in D) if (D[key] !== T[key]) pending = true;
+        duckT = pending ? 0 : 1;
+        f0 += (T.baseFreq - f0) * (1 - Math.pow(1 - cF, len));
+        retune();
+
+        let r = clockRate();
+        let cSlew = tc(Math.min(0.25, Math.max(0.00012, T.slew * 0.35 / r)));
+        const trim = () => TRIM[D.operation] || 1;
+        let op = D.operation, N = D.depthN, tr = trim();
+
+        for (let i = 0; i < len; i++) {
+          env += ((cGate ? 1 : 0) - env) * cEnv;
+          if (duck !== duckT) {
+            duck += duckT > duck ? dDuck : -dDuck;
+            if (duck <= 0 && pending) {               // swap algebra while silent, so there is no click
+              duck = 0; commit(); pending = false; duckT = 1;
+              op = D.operation; N = D.depthN; tr = trim(); r = clockRate();
+              cSlew = tc(Math.min(0.25, Math.max(0.00012, T.slew * 0.35 / r)));
+            }
+            duck = Math.min(1, Math.max(0, duck));
+          }
+          g += (T.gamma - g) * cG;
+          const mix = g < 1 ? g : 1;
+
+          clockPhase += r / sr;
+          if (clockPhase >= 1) { clockPhase -= 1; tick(); }
+          sm += (fp - sm) * cSlew;
+
+          // Right tail
+          const pm = op === 'pm' ? sm * g * 2.8 : op === 'carry' ? kickSm * g * 2 : 0;
+          let aL = 0, aR = 0, wL = 0, wR = 0, W = 0, pL = 0, pR = 0;
+          const cGl = op === 'mirror' || op === 'product' ? Math.max(tc(0.05), Math.min(cF, cSlew)) : cF;
+          if (op === 'product') amp += (ampT - amp) * cSlew;
+          for (let k = 0; k < MAXN; k++) {
+            w[k] += (wT[k] - w[k]) * cG;
+            wWet[k] += (wWetT[k] - wWet[k]) * cG;
+            if (k >= N && w[k] < 1e-5 && wWet[k] < 1e-5) continue;
+            fDry[k] += (fDryT[k] - fDry[k]) * cGl;
+            dry[k] += TAU * fDry[k] / sr; if (dry[k] > TAU) dry[k] -= TAU;
+            const ph = dry[k] + pm * (k + 1) * 0.45, spread = k * 0.22;
+            const s0 = w[k] * Math.sin(ph), s1 = w[k] * Math.sin(ph + spread);
+            aL += s0; aR += s1; W += w[k];
+            if (op === 'pairing') {
+              C[k] += (Ct[k] - C[k]) * cSlew;
+              const m = 1 - mix + mix * 1.3 * C[k];
+              wL += s0 * m; wR += s1 * m;
+            } else if (op === 'solenoid' || op === 'product') {
+              fWet[k] += (fWetT[k] - fWet[k]) * cGl;
+              wet[k] += TAU * fWet[k] / sr; if (wet[k] > TAU) wet[k] -= TAU;
+              if (op === 'solenoid') {                // Im( chi_inf(q x) * conj chi_p(q n) )
+                C[k] += (Ct[k] - C[k]) * cSlew; S[k] += (St[k] - S[k]) * cSlew;
+                wL += wWet[k] * (Math.sin(wet[k]) * C[k] - Math.cos(wet[k]) * S[k]);
+                wR += wWet[k] * (Math.sin(wet[k] + spread) * C[k] - Math.cos(wet[k] + spread) * S[k]);
+              } else {
+                wL += wWet[k] * amp * Math.sin(wet[k]); wR += wWet[k] * amp * Math.sin(wet[k] + spread);
+              }
+            }
+          }
+          W = W || 1;
+          aL /= W; aR /= W; wL /= W; wR /= W;
+
+          let L, R;
+          if (op === 'superpos') {
+            L = aL * 0.72 + sm * g * 0.45; R = aR * 0.72 + sm * g * 0.45;
+          } else if (op === 'am') {
+            const m = 1 + g * sm;
+            L = aL * m * 0.8; R = aR * m * 0.8;
+          } else if (op === 'carry') {
+            const comb = aL + g * 0.6 * sm, mag = Math.abs(comb);
+            if (armed && mag > 0.6) {                 // one overflow gives one carry
+              armed = false; carries++;
+              n++; refresh();
+              // The carry ripples through v_p(n) trailing digits; a longer ripple kicks harder
+              kick = Math.tanh(kick * 0.7 + Math.sign(comb) * 0.45 * (1 + M.valuation(n, D.primeP, N)));
+            } else if (mag < 0.35) armed = true;
+            kick *= kickDecay;
+            kickSm += (kick - kickSm) * cKick;
+            L = comb * 1.15; R = (aR + g * 0.6 * sm) * 1.15;
+          } else if (op === 'pairing') {
+            L = wL; R = wR;
+          } else if (op === 'solenoid' || op === 'product') {
+            L = aL * (1 - mix) + wL * mix; R = aR * (1 - mix) + wR * mix;
+          } else if (op === 'periodize') {
+            for (const gr of grains) {
+              if (gr.u >= 4) continue;
+              const win = (1 - gr.u / 4) * (1 - gr.u / 4) * (1 - Math.exp(-gr.age / 0.0012)) * gr.w;
+              const du = r / sr;
+              for (let k = 0; k < N; k++) {
+                gr.ph[k] += TAU * fDry[k] / sr; if (gr.ph[k] > TAU) gr.ph[k] -= TAU;
+                gr.a[k] *= 1 - du * (1.1 + 0.35 * k);
+                pL += w[k] * win * gr.a[k] * Math.sin(gr.ph[k]);
+                pR += w[k] * win * gr.a[k] * Math.sin(gr.ph[k] + k * 0.22);
+              }
+              gr.age += 1 / sr; gr.u += du;
+            }
+            L = aL * (1 - mix) + 1.4 * mix * pL / W; R = aR * (1 - mix) + 1.4 * mix * pR / W;
+          } else { L = aL * 0.9; R = aR * 0.9; }      // pm, mirror
+
+          // DC blocker: slow p-adic offsets otherwise eat headroom and thump
+          dcyL = L - dcxL + dcR * dcyL; dcxL = L;
+          dcyR = R - dcxR + dcR * dcyR; dcxR = R;
+          const yL = Math.tanh(dcyL * tr), out = env * duck;
+          outL[i] = yL * out;
+          outR[i] = Math.tanh(dcyR * tr) * out;
+          if (out > activity) activity = out;
+
+          if (++dec >= 3) {
+            dec = 0; sA[si] = aL; sP[si] = sm; sB[si] = yL * duck; si = (si + 1) % SCOPE;
+          }
+        }
+      }
+
+      const snapshot = () => ({ arch: sA.slice(), padic: sP.slice(), out: sB.slice(), idx: si, n, frac: clockPhase, rate: T ? clockRate() : 0, carries, activity });
+      return { set, process, snapshot };
+    }
+
+    // =========================================================================
+    // C. INTERFACE
+    // =========================================================================
+    (function () {
+      'use strict';
+      const M = bwMath();
+      const $ = (id) => document.getElementById(id);
+
+      const state = {
+        running: false, hold: true, gate: false, masterVolume: 0.45,
+        baseFreq: 146.83, alpha: 1.6180339887, depthN: 5, foldPartials: true,
+        primeP: 3, leftKind: 'char', clockFree: 6, clockLock: false, clockPow: 0, slew: 0.14,
+        operation: 'solenoid', gamma: 1, attack: 0.02, release: 0.4,
+        filterCutoff: 4200, spaceMix: 0.35, view: 'tracks',
+      };
+
+      const OPS = {
+        superpos: { name: 'Superposition', tag: 'ψ∞ + ψₚ', formula: 'Ψ = ψ∞(x) + γ ψₚ(n)', left: true,
+          text: 'The two waves simply add. Slow clocks are inaudible by themselves, so the left tail is transposed up by powers of p until you can hear it.' },
+        am: { name: 'Amplitude', tag: 'ψ∞ · (1 + γψₚ)', formula: 'Ψ = ψ∞(x) · (1 + γ ψₚ(n))', left: true,
+          text: 'The whole left tail sets the loudness of the whole chord: a stepped tremolo when slow, sidebands when fast.' },
+        pm: { name: 'Phase kick', tag: 'ψ∞(x + γψₚ)', formula: 'Ψ = ψ∞(x + γ ψₚ(n))', left: true,
+          text: 'Each tick pushes the phase of every partial, higher ones further. Slow clocks click softly; fast ones turn metallic.' },
+        carry: { name: 'Carry feedback', tag: 'overflow ⇄ n + 1', formula: '|ψ∞ + γψₚ| > θ  ⇒  n ← n + 1', left: true,
+          text: 'When the mix overflows, exactly one carry enters the register. It ripples through vₚ(n) digits, and longer ripples kick the phase harder.' },
+        solenoid: { name: 'Solenoid character', tag: 'χ∞(qx) · χ̄ₚ(qn)', formula: 'Ψ = Σ wₖ Im e^(2πi qₖx) · e^(−2πi{qₖn}ₚ),  qₖ = [αᵏpᵏ]/pᵏ', left: false,
+          text: 'Each αᵏ is replaced by its nearest fraction with denominator pᵏ. Those fractions are exactly the frequencies that live on both sides. Lock the clock at j = 0 and it becomes hard sync; detune it and the seam beats.' },
+        periodize: { name: 'Periodization', tag: 'Σₘ f∞(x−m) fₚ(n−m)', formula: 'Ψ = Σₘ f∞(x − m) · fₚ(n − m)', left: true,
+          text: 'Sum any product over all integer shifts and the seam closes by itself. The real side is a decaying α-tuned grain, the p-adic side sets its weight: struck bells when slow, vowel-like tones when fast.' },
+        pairing: { name: 'Level pairing', tag: 'Σₖ ψ∞,ₖ · ψₚ,ₖ', formula: 'Ψ = Σ wₖ sin(2π αᵏx) · χₚ(n/pᵏ⁺¹)', left: false,
+          text: 'Partial k meets only digit level k, so each partial pulses p times slower than the one below it. One chord, N nested rhythms.' },
+        product: { name: 'Product formula', tag: '|n|∞ · ∏|n|ₚ = 1', formula: 'v = vₚ(n):  pitch × pᵛ,  level × p^(−v/2)', left: false,
+          text: 'When n becomes p-adically small by p^−v, the real side expands by pᵛ to compensate. The divisibility pattern of the integers becomes an arpeggio. Folding brings the leaps within two octaves.' },
+        mirror: { name: 'Digit mirror', tag: 'Monna: …d₁d₀. ↦ .d₀d₁…', formula: 'Ψ = Σ wₖ sin(2π α^(k + γM(n)) x)', left: false,
+          text: 'The digits of n are reflected across the radix point into a real number M(n) in [0, 1), which slides every partial toward the next. The pitches fill the interval α evenly and never bunch up.' },
+      };
+      const LEFTS = {
+        char: { name: 'Characters', formula: 'fₚ(n) = Σ cₖ cos(2π{n/pᵏ⁺¹}ₚ)' },
+        norm: { name: 'Norm |n|ₚ', formula: 'fₚ(n) = 1 − 2|n|ₚ' },
+        wave: { name: 'Wavelets', formula: 'fₚ(n) = Σ cₖ 1[pᵏ | n] cos(2π dₖ/p)' },
+        digit: { name: 'Digit sum', formula: 'fₚ(n) = cos(2π sₚ(n)/p)' },
+      };
+      const ALPHAS = [['φ', 1.6180339887], ['√2', 1.4142135624], ['√3', 1.7320508076], ['π', 3.1415926536], ['e', 2.7182818285]];
+      const VIEWS = {
+        tracks: ['Scope', 'The real and glued waves share one time base (about 32 ms). The p-adic track counts ticks instead, so slow clocks stay visible.'],
+        solenoid: ['Solenoid', 'The solenoid (ℝ × ℤₚ)/ℤ, cut off at finite depth. One lap around is one tick; the strand you are on is n.'],
+        spectrum: ['Spectrum', 'Log-frequency spectrum of the output.'],
+        phase: ['ψ∞ against ψₚ', 'Each point is (ψ∞, ψₚ) at one instant.'],
+      };
+      const base = { clockLock: false, clockPow: 0, leftKind: 'char', foldPartials: true, attack: 0.02, release: 0.4 };
+      const PRESETS = [
+        ['Golden Solenoid', 'solenoid', { primeP: 3, alpha: ALPHAS[0][1], baseFreq: 146.83, depthN: 5, clockFree: 6, slew: 0.14, gamma: 1, filterCutoff: 4200, spaceMix: 0.42 }],
+        ['Seam Sync', 'solenoid', { primeP: 2, alpha: ALPHAS[4][1], baseFreq: 98, depthN: 5, clockFree: 98.4, slew: 0.05, gamma: 1, filterCutoff: 5200, spaceMix: 0.25 }],
+        ['Poincaré Bells', 'periodize', { primeP: 3, alpha: ALPHAS[1][1], baseFreq: 220, depthN: 5, foldPartials: false, leftKind: 'wave', clockFree: 5, slew: 0.1, gamma: 1, filterCutoff: 7000, spaceMix: 0.5 }],
+        ['Ruler Arpeggio', 'product', { primeP: 3, alpha: ALPHAS[0][1], baseFreq: 130.81, depthN: 4, clockFree: 7, slew: 0.04, gamma: 0.8, filterCutoff: 4600, spaceMix: 0.45 }],
+        ['Mirror Drift', 'mirror', { primeP: 2, alpha: ALPHAS[0][1], baseFreq: 110, depthN: 5, clockFree: 3.2, slew: 0.6, gamma: 1, filterCutoff: 3000, spaceMix: 0.6 }],
+        ['Nested Choir', 'pairing', { primeP: 2, alpha: ALPHAS[2][1], baseFreq: 146.83, depthN: 6, clockFree: 8, slew: 0.7, gamma: 1, filterCutoff: 3600, spaceMix: 0.5 }],
+        ['Ultrametric Bell', 'pm', { primeP: 2, alpha: ALPHAS[1][1], baseFreq: 220, depthN: 4, foldPartials: false, clockLock: true, clockPow: -1, clockFree: 110, slew: 0.1, gamma: 0.72, filterCutoff: 6800, spaceMix: 0.5 }],
+        ['Quasicrystal Pad', 'superpos', { primeP: 5, alpha: ALPHAS[3][1], baseFreq: 110, depthN: 6, clockFree: 2.8, slew: 0.45, gamma: 0.55, filterCutoff: 2800, spaceMix: 0.62 }],
+        ['Carry Chaos', 'carry', { primeP: 7, alpha: ALPHAS[2][1], baseFreq: 98, depthN: 5, clockFree: 42, slew: 0.05, gamma: 1.15, filterCutoff: 5200, spaceMix: 0.32 }],
+      ];
+
+      // ---------- Derived values ----------
+      const clampPow = () => {                        // keep r = f0 p^j between 0.25 Hz and 2 kHz
+        let j = state.clockPow;
+        const r = () => state.baseFreq * Math.pow(state.primeP, j);
+        while (r() < 0.25) j++;
+        while (r() > 2000) j--;
+        return j;
+      };
+      const clockRate = () => state.clockLock ? state.baseFreq * Math.pow(state.primeP, clampPow()) : state.clockFree;
+      const coreParams = () => ({
+        running: state.running, hold: state.hold, gate: state.gate, baseFreq: state.baseFreq, alpha: state.alpha,
+        depthN: state.depthN, foldPartials: state.foldPartials, primeP: state.primeP, leftKind: state.leftKind,
+        clockRate: clockRate(), slew: state.slew, operation: state.operation, gamma: state.gamma,
+        attack: state.attack, release: state.release,
+      });
+
+      // ---------- Audio ----------
+      let audio = null, audioReady = null, sleepTimer = 0;
+      const preview = bwCore(48000, M);               // same engine, drives the scope while audio is off
+      let snap = null;
+
+      function showMessage(msg) { $('statusBanner').textContent = msg; $('statusBanner').classList.toggle('hidden', !msg); }
+
+      async function createAudio(ctx) {
+        let source, send;
+        try {
+          const code = `const M=(${bwMath})();const makeCore=${bwCore};
+            registerProcessor('bilateral',class extends AudioWorkletProcessor{
+              constructor(){super();this.core=makeCore(sampleRate,M);this.c=0;this.port.onmessage=e=>this.core.set(e.data)}
+              process(_,o){const a=o[0];this.core.process(a[0],a[1]||a[0]);
+                if(++this.c>=8){this.c=0;this.port.postMessage(this.core.snapshot())}return true}});`;
+          try {                                       // data: works from file://, where Chrome refuses blob:
+            await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,' + encodeURIComponent(code));
+          } catch (e) {
+            const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+            await ctx.audioWorklet.addModule(url);
+            URL.revokeObjectURL(url);
+          }
+          source = new AudioWorkletNode(ctx, 'bilateral', { numberOfInputs: 0, outputChannelCount: [2] });
+          source.port.onmessage = (e) => { snap = e.data; };
+          send = (p) => source.port.postMessage(p);
+        } catch (err) {                               // older browsers and strict sandboxes
+          const core = bwCore(ctx.sampleRate, M);
+          source = ctx.createScriptProcessor(1024, 0, 2);
+          source.onaudioprocess = (e) => {
+            core.process(e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1));
+            snap = core.snapshot();
+          };
+          send = core.set;
+        }
+        const gain = (v) => { const n = ctx.createGain(); n.gain.value = v; return n; };
+        const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.Q.value = 0.9;
+        const dry = gain(1), wet = gain(0), fbL = gain(0.36), fbR = gain(0.36), master = gain(0);
+        const dL = ctx.createDelay(1), dR = ctx.createDelay(1), merger = ctx.createChannelMerger(2);
+        dL.delayTime.value = 0.27; dR.delayTime.value = 0.39;
+        const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
+        const analyser = ctx.createAnalyser(); analyser.fftSize = 4096; analyser.smoothingTimeConstant = 0.8;
+        source.connect(filter); filter.connect(dry).connect(comp);
+        filter.connect(dL); dL.connect(fbL).connect(dR); dR.connect(fbR).connect(dL);
+        dL.connect(merger, 0, 0); dR.connect(merger, 0, 1); merger.connect(wet).connect(comp);
+        comp.connect(master).connect(analyser).connect(ctx.destination);
+        return { ctx, source, send, filter, dry, wet, master, analyser, bins: new Uint8Array(analyser.frequencyBinCount) };
+      }
+
+      function push() {                               // the single path from state to sound
+        preview.set(Object.assign(coreParams(), { running: true, hold: true }));
+        if (!audio) return;
+        audio.send(coreParams());
+        const t = audio.ctx.currentTime, go = (param, v) => param.setTargetAtTime(v, t, 0.02);
+        go(audio.filter.frequency, Math.min(state.filterCutoff, audio.ctx.sampleRate * 0.45));
+        go(audio.wet.gain, state.spaceMix);
+        go(audio.dry.gain, 1 - state.spaceMix * 0.35);
+        go(audio.master.gain, state.masterVolume);
+      }
+
+      async function setRunning(on) {
+        state.running = on;
+        clearTimeout(sleepTimer);
+        if (on) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) { state.running = false; showMessage('This browser has no Web Audio support, so there is no sound.'); render(); return; }
+          if (!audioReady) {
+            const ctx = new Ctx();
+            ctx.resume();                             // inside the click, as iOS requires
+            audioReady = createAudio(ctx);
+          }
+          render();
+          try {
+            audio = await audioReady;
+            if (state.running) await audio.ctx.resume();
+            showMessage('');
+          } catch (err) {
+            audioReady = null; state.running = false;
+            showMessage('Audio could not start: ' + err.message);
+          }
+        } else if (audio) {                           // let the echo ring out, then free the CPU
+          sleepTimer = setTimeout(() => { if (!state.running) audio.ctx.suspend(); }, 4000);
+        }
+        update();
+      }
+
+      // ---------- Controls ----------
+      function choices(row, items, cls, attrs, onPick) {
+        items.forEach(([value, html]) => {
+          const b = document.createElement('button');
+          b.className = 'choice ' + cls; b.innerHTML = html; b.dataset.value = value;
+          if (attrs) b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', () => { onPick(value); update(); });
+          $(row).appendChild(b);
+        });
+      }
+      const press = (row, value) => $(row).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
+
+      choices('alphaRow', ALPHAS.map(([l, v]) => [v, l]), 'py-2 text-sm font-mono font-semibold', true, (v) => { state.alpha = v; });
+      choices('primeRow', [2, 3, 5, 7, 11].map((p) => [p, p]), 'amber py-2 text-sm font-mono font-semibold', true, (v) => { state.primeP = v; });
+      choices('leftRow', Object.entries(LEFTS).map(([k, v]) => [k, v.name]), 'amber py-2 text-xs font-medium', true, (v) => { state.leftKind = v; });
+      choices('opRow', Object.entries(OPS).map(([k, o]) => [k, `<span class="block text-sm font-semibold">${o.name}</span><span class="block text-xs font-mono text-slate-400 mt-0.5">${o.tag}</span>`]),
+        'violet px-3 py-2 text-left', true, (v) => { state.operation = v; });
+      choices('viewRow', Object.entries(VIEWS).map(([k, v]) => [k, v[0]]), 'px-3 py-1.5', true, (v) => { state.view = v; });
+      choices('presetRow', PRESETS.map(([name, op, s], i) => [i, `<span class="block text-sm font-semibold text-slate-100">${name}</span><span class="block text-xs text-slate-400 mt-0.5">p = ${s.primeP} · ${ALPHAS.find((a) => a[1] === s.alpha)[0]} · ${OPS[op].name}</span>`]),
+        'px-3 py-2 text-left', false, (i) => {
+          Object.assign(state, base, PRESETS[i][2], { operation: PRESETS[i][1] });
+          if (!state.running) setRunning(true);
+        });
+
+      const logMap = (lo, hi) => ({ to: (v) => lo * Math.pow(hi / lo, v), from: (x) => Math.log(x / lo) / Math.log(hi / lo) });
+      const id = { to: (v) => v, from: (x) => x };
+      const clockMap = logMap(0.5, 320), timeA = logMap(0.002, 2), timeR = logMap(0.02, 5), cutMap = logMap(200, 14000);
+      const lockMap = { to: (v) => Math.round(-6 + 7 * v), from: (j) => (j + 6) / 7 };
+      const SLIDERS = [
+        ['volSlider', 'masterVolume', id], ['gammaSlider', 'gamma', id], ['freqSlider', 'baseFreq', id], ['depthSlider', 'depthN', id],
+        ['slewSlider', 'slew', id], ['attackSlider', 'attack', timeA], ['releaseSlider', 'release', timeR],
+        ['filterSlider', 'filterCutoff', cutMap], ['spaceSlider', 'spaceMix', id],
+      ];
+      SLIDERS.forEach(([sid, key, map]) => $(sid).addEventListener('input', (e) => { state[key] = map.to(parseFloat(e.target.value)); update(sid); }));
+      $('clockSlider').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (state.clockLock) state.clockPow = lockMap.to(v); else state.clockFree = clockMap.to(v);
+        update('clockSlider');
+      });
+      $('foldToggle').addEventListener('change', (e) => { state.foldPartials = e.target.checked; update(); });
+      $('lockToggle').addEventListener('change', (e) => {
+        if (e.target.checked) state.clockPow = Math.max(-6, Math.min(1, Math.round(Math.log(state.clockFree / state.baseFreq) / Math.log(state.primeP))));
+        else state.clockFree = Math.max(0.5, Math.min(320, clockRate()));
+        state.clockLock = e.target.checked; update();
+      });
+      $('audioToggleBtn').addEventListener('click', () => setRunning(!state.running));
+      $('holdToggleBtn').addEventListener('click', () => { state.hold = !state.hold; update(); });
+
+      function noteName(f) {
+        const m = Math.round(69 + 12 * Math.log2(f / 440));
+        return ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'][M.mod(m, 12)] + (Math.floor(m / 12) - 1);
+      }
+      const hz = (f) => (f < 10 ? f.toFixed(2) : f < 100 ? f.toFixed(1) : Math.round(f)) + ' Hz';
+      const secs = (s) => s < 1 ? Math.round(s * 1000) + ' ms' : s.toFixed(1) + ' s';
+
+      function render(active) {
+        const op = OPS[state.operation], j = clampPow();
+        SLIDERS.forEach(([sid, key, map]) => { if (sid !== active) $(sid).value = map.from(state[key]); });
+        if (active !== 'clockSlider') $('clockSlider').value = state.clockLock ? lockMap.from(j) : clockMap.from(state.clockFree);
+        $('foldToggle').checked = state.foldPartials; $('lockToggle').checked = state.clockLock;
+        press('alphaRow', state.alpha); press('primeRow', state.primeP); press('leftRow', state.leftKind);
+        press('opRow', state.operation); press('viewRow', state.view);
+
+        $('freqVal').textContent = `${state.baseFreq.toFixed(1)} Hz (${noteName(state.baseFreq)})`;
+        $('depthVal').textContent = state.depthN;
+        $('clockVal').textContent = state.clockLock ? `f₀·${state.primeP}^${j} = ${hz(clockRate())}` : hz(state.clockFree);
+        $('slewVal').textContent = Math.round(state.slew * 100) + '%';
+        $('gammaVal').textContent = state.gamma.toFixed(2);
+        $('attackVal').textContent = secs(state.attack); $('releaseVal').textContent = secs(state.release);
+        $('filterVal').textContent = hz(state.filterCutoff); $('spaceVal').textContent = Math.round(state.spaceMix * 100) + '%';
+        $('baseBadge').textContent = 'p = ' + state.primeP;
+        $('opFormula').textContent = op.formula; $('opText').textContent = op.text;
+        $('leftFormula').textContent = LEFTS[state.leftKind].formula;
+        $('leftBlock').classList.toggle('unused', !op.left);
+        $('leftLabel').textContent = op.left ? 'Function on ℤₚ' : `Function on ℤₚ (${op.name} uses its own)`;
+        $('viewCaption').textContent = VIEWS[state.view][1];
+
+        const d = M.seamDefect(state.operation, { alpha: state.alpha, p: state.primeP, N: state.depthN, fold: state.foldPartials, gamma: state.gamma, left: state.leftKind, cyc: state.baseFreq / clockRate() });
+        $('seamVal').textContent = d === null ? 'not defined' : d < 1e-6 ? '0' : d.toFixed(2);
+        $('seamBar').style.width = d === null ? '0%' : Math.min(100, d * 100) + '%';
+        $('seamText').textContent = d === null ? 'Feedback depends on history, so this is not a function of (x, n).'
+          : d < 1e-6 ? 'Closed: Ψ is a genuine function on (ℝ × ℤₚ)/ℤ.'
+          : state.operation === 'solenoid' || state.operation === 'periodize' ? 'Open because the unglued chord is still mixed in. Raise γ to 1 to close it.'
+          : 'Open: Ψ lives on the product ℝ × ℤₚ, not on the quotient. 1 means unrelated.';
+
+        $('audioToggleBtn').textContent = state.running ? 'Stop audio' : 'Start audio';
+        $('statusDot').style.background = state.running ? '#34d399' : '';
+        $('holdToggleBtn').textContent = 'Hold: ' + (state.hold ? 'on' : 'off');
+        $('holdToggleBtn').setAttribute('aria-pressed', String(state.hold));
+      }
+      function update(active) { push(); render(active); dirty = true; }
+
+      // ---------- Keyboard: last-note priority, so overlapping notes play legato ----------
+      const held = [];
+      const keys = new Map();
+      function noteOn(k) {
+        if (held.includes(k)) return;
+        held.push(k); keys.get(k).btn.classList.add('down');
+        state.baseFreq = keys.get(k).freq; state.gate = true;
+        if (state.running) update(); else setRunning(true);
+      }
+      function noteOff(k) {
+        const i = held.indexOf(k);
+        if (i < 0) return;
+        held.splice(i, 1); keys.get(k).btn.classList.remove('down');
+        if (held.length) state.baseFreq = keys.get(held[held.length - 1]).freq; else state.gate = false;
+        update();
+      }
+      'awsedftgyhujk'.split('').forEach((k, i) => {
+        const freq = 440 * Math.pow(2, (48 + i - 69) / 12), sharp = 'wetyu'.includes(k), btn = document.createElement('button');
+        btn.className = 'key-btn choice py-3 flex flex-col items-center gap-0.5 ' + (sharp ? 'bg-slate-950' : '');
+        if (sharp) btn.style.background = '#020617';
+        btn.innerHTML = `<span class="text-xs font-semibold">${noteName(freq)}</span><span class="text-xs font-mono text-slate-400 uppercase">${k}</span>`;
+        keys.set(k, { freq, btn });
+        btn.addEventListener('pointerdown', (e) => { btn.setPointerCapture(e.pointerId); noteOn(k); });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => btn.addEventListener(t, () => noteOff(k)));
+        btn.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); noteOn(k); } });
+        btn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') noteOff(k); });
+        btn.addEventListener('blur', () => noteOff(k));
+        $('keyboardRow').appendChild(btn);
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (keys.has(k)) noteOn(k);
+      });
+      window.addEventListener('keyup', (e) => noteOff(e.key.toLowerCase()));
+      window.addEventListener('blur', () => held.slice().forEach(noteOff));
+
+      // ---------- Visuals ----------
+      const canvas = $('visualizerCanvas'), ctx = canvas.getContext('2d');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let W = 600, H = 240, dpr = 1, dirty = true;
+      function resize() {
+        const r = $('canvasWrapper').getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        dirty = true;
+      }
+      new ResizeObserver(resize).observe($('canvasWrapper'));
+      const MONO = '500 12px "JetBrains Mono", monospace';
+      const label = (s, x, y, c) => { ctx.font = MONO; ctx.fillStyle = c; ctx.fillText(s, x, y); };
+
+      // What the current gluing actually reads from n
+      function leftShown(n) {
+        const { operation: op, primeP: p, depthN: N } = state;
+        if (op === 'mirror') return 2 * M.monna(n, p, N) - 1;
+        if (op === 'product') return M.leftFn('norm', n, p, N);
+        if (op === 'solenoid' || op === 'pairing') return M.leftFn('char', n, p, N);
+        return M.leftFn(state.leftKind, op === 'periodize' ? -n : n, p, N);
+      }
+
+      function drawTracks(s) {
+        const h = H / 3, len = s.arch.length;
+        const wave = (buf, row, color) => {
+          ctx.strokeStyle = color; ctx.lineWidth = 1.8; ctx.beginPath();
+          for (let i = 0; i < len; i++) ctx.lineTo(i / (len - 1) * W, h * (row + 0.55) - buf[(s.idx + i) % len] * h * 0.38);
+          ctx.stroke();
+        };
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(0, h * (i + 0.55)); ctx.lineTo(W, h * (i + 0.55)); ctx.stroke(); }
+        wave(s.arch, 0, '#38bdf8'); wave(s.out, 2, '#a78bfa');
+
+        const p = state.primeP, ticks = p === 2 ? 32 : p === 3 ? 54 : p * p < 50 ? 50 : Math.min(p * p, 77);
+        const fast = s.rate > 20;                     // fast clocks: freeze the window on a multiple of p^2
+        const start = fast ? s.n - M.mod(s.n, p * p) : s.n - ticks + 1 + s.frac;
+        const first = Math.floor(start), dx = W / ticks, y = (v) => h * 1.55 - v * h * 0.36;
+        for (let i = 0; i <= ticks; i++) {
+          const n = first + i, v = M.valuation(n, p, state.depthN), x = (n - start) * dx, val = leftShown(n);
+          ctx.fillStyle = v === 0 ? 'rgba(251,191,36,.28)' : v === 1 ? 'rgba(251,191,36,.55)' : 'rgba(253,230,138,.95)';
+          ctx.fillRect(x, Math.min(y(val), y(0)), Math.max(1, dx - 1.5), Math.abs(y(val) - y(0)) + 1.5);
+        }
+        label('ψ∞ real', 10, 18, '#7dd3fc'); label('ψₚ by tick, brighter when p divides n', 10, h + 18, '#fcd34d'); label('Ψ glued', 10, 2 * h + 18, '#c4b5fd');
+      }
+
+      // Solenoid: angle = t mod 1, cross-section = sum of rho^k exp(2 pi i t / p^k)
+      let solCache = null, solKey = '', solT = 0;
+      function solenoidGeometry() {
+        const p = state.primeP, levels = { 2: 6, 3: 4, 5: 3, 7: 2, 11: 2 }[p], s = Math.sin(Math.PI / p);
+        const rho = 0.85 * s / (1 + s), R = Math.min(W / 3.3, H * 0.4), tilt = 0.5;
+        return { p, levels, laps: M.ipow(p, levels), at(t) {
+          let a = 0, b = 0, r = 0.42;
+          for (let k = 1, q = p; k <= levels; k++, q *= p, r *= rho) { a += r * Math.cos(M.TAU * t / q); b += r * Math.sin(M.TAU * t / q); }
+          const c = Math.cos(M.TAU * t), d = Math.sin(M.TAU * t), rad = 1 + a;
+          return [W / 2 + rad * c * R, H / 2 + (rad * d * tilt - b * 0.8) * R * 0.92, d * rad];
+        } };
+      }
+      function drawSolenoid(s) {
+        const geo = solenoidGeometry(), key = [W, H, dpr, state.primeP, state.depthN, state.operation, state.leftKind].join();
+        if (key !== solKey) {
+          solKey = key; solCache = document.createElement('canvas');
+          solCache.width = canvas.width; solCache.height = canvas.height;
+          const g = solCache.getContext('2d'); g.scale(dpr, dpr); g.lineWidth = geo.laps > 60 ? 0.9 : 1.5;
+          const segs = [], step = 1 / 40;
+          for (let lap = 0; lap < geo.laps; lap++) {
+            const v = (leftShown(lap) + 1) / 2;
+            for (let i = 0; i < 40; i++) segs.push([geo.at(lap + i * step), geo.at(lap + (i + 1) * step), v]);
+          }
+          segs.sort((a, b) => a[0][2] - b[0][2]);
+          for (const [a, b, v] of segs) {
+            const depth = 0.25 + 0.3 * (a[2] + 1.6) / 1.6;
+            g.strokeStyle = `rgba(${Math.round(110 + 141 * v)},${Math.round(110 + 81 * v)},${Math.round(230 - 180 * v)},${depth})`;
+            g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+          }
+        }
+        ctx.drawImage(solCache, 0, 0, W, H);
+        const slow = s.rate > 3;
+        solT = slow ? solT + 1.2 / 60 : s.n + s.frac;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 40; i++) {
+          const a = geo.at(solT - (40 - i) * 0.02), b = geo.at(solT - (39 - i) * 0.02);
+          ctx.strokeStyle = `rgba(255,255,255,${(i / 40) * 0.9})`; ctx.lineWidth = 0.5 + i / 14;
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+        const pt = geo.at(solT); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(pt[0], pt[1], 4.5, 0, M.TAU); ctx.fill();
+        label(`p = ${geo.p}, ${geo.laps} strands` + (slow ? ', motion slowed' : ''), 10, 20, '#94a3b8');
+      }
+
+      function drawSpectrum() {
+        if (!audio || !state.running) {
+          ctx.textAlign = 'center'; label('Start audio to see the spectrum', W / 2, H / 2, '#94a3b8'); ctx.textAlign = 'left'; return;
+        }
+        audio.analyser.getByteFrequencyData(audio.bins);
+        const lo = 30, hi = 16000, nyq = audio.ctx.sampleRate / 2, X = (f) => Math.log(f / lo) / Math.log(hi / lo) * W;
+        ctx.fillStyle = 'rgba(167,139,250,.35)'; ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(0, H - 22);
+        for (let i = 1; i < audio.bins.length; i++) {
+          const f = i * nyq / audio.bins.length;
+          if (f >= lo && f <= hi) ctx.lineTo(X(f), H - 22 - audio.bins[i] / 255 * (H - 50));
+        }
+        ctx.stroke(); ctx.lineTo(W, H - 22); ctx.fill();
+        for (const f of [50, 100, 200, 500, 1000, 2000, 5000, 10000]) label(f >= 1000 ? f / 1000 + 'k' : f, X(f), H - 6, '#94a3b8');
+        const x = X(state.baseFreq);
+        ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(x, 24); ctx.lineTo(x, H - 22); ctx.stroke(); label('f₀', x + 5, 34, '#7dd3fc');
+      }
+
+      function drawPhase(s) {
+        const len = s.arch.length;
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
+        ctx.lineWidth = 1.8;
+        const X = (i) => W / 2 + s.arch[(s.idx + i) % len] * W * 0.42, Y = (i) => H / 2 - s.padic[(s.idx + i) % len] * H * 0.42;
+        for (let i = 1; i < len; i++) {
+          ctx.strokeStyle = `rgba(167,139,250,${0.1 + 0.8 * i / len})`;
+          ctx.beginPath(); ctx.moveTo(X(i - 1), Y(i - 1)); ctx.lineTo(X(i), Y(i)); ctx.stroke();
+        }
+        label('ψ∞ →', W - 50, H / 2 - 8, '#7dd3fc'); label('ψₚ ↑', W / 2 + 8, 18, '#fcd34d');
+      }
+
+      function drawTape(s) {
+        const p = state.primeP; let n = s.n, f = s.frac, l = '', r = '';
+        for (let i = 0; i < 6; i++) { l = (n % p).toString(11).toUpperCase() + l; n = Math.floor(n / p); f *= p; const d = Math.min(p - 1, Math.floor(f)); r += d.toString(11).toUpperCase(); f -= d; }
+        $('padicDigits').textContent = l; $('realDigits').textContent = r;
+      }
+
+      const pvL = new Float32Array(800), pvR = new Float32Array(800);
+      function frame() {
+        requestAnimationFrame(frame);
+        if (still.matches && !dirty && !state.running) return;
+        let s = snap;
+        if (!state.running || !s) { preview.process(pvL, pvR); s = preview.snapshot(); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, W, H);
+        if (state.view === 'tracks') drawTracks(s);
+        else if (state.view === 'solenoid') drawSolenoid(s);
+        else if (state.view === 'spectrum') drawSpectrum();
+        else drawPhase(s);
+        drawTape(s);
+        dirty = false;
+      }
+      resize(); update(); frame();
+    })();
+  </script>
+</body>
+</html>
